@@ -8,8 +8,10 @@ import { endpoints as e } from './endpoints';
 import type {
   Absence,
   AbsenceRequest,
+  ChatConversation,
   ChatMessage,
   ChatThread,
+  ConversationsResponse,
   Guardian,
   Invoice,
   LiveTrip,
@@ -97,7 +99,7 @@ export const tripService = {
 export const chatService = {
   // Conversation
   threads: () =>
-    api.get<ChatThread[]>(e.chats.getMessage),
+    api.get<ConversationsResponse>(e.chats.list),
 
   threadForTrip: (tripId: string) =>
     api.get<ChatThread>(e.trips.chat(tripId)),

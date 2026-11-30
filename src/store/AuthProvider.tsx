@@ -41,6 +41,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       try {
         const tokens = await tokenStorage.get();
 
+        console.log(tokens)
+
         if (mounted) {
           setStatus(tokens?.accessToken ? 'signedIn' : 'signedOut');
         }

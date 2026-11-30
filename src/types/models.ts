@@ -171,6 +171,22 @@ export interface ChatThread {
   participant?: Driver | null;
 }
 
+export interface ChatConversation {
+  id: number;
+  parent_id: number;
+  driver_id: number;
+  student_id: number | null;
+  created_at: ISODateTime;
+  last_message: string | null;
+  last_message_at: ISODateTime | null;
+  unread_count: number;
+}
+
+export interface ConversationsResponse {
+  status: string;
+  result: ChatConversation[];
+}
+
 export type Sender = 'parent' | 'driver' | 'system';
 
 export interface ChatMessage {

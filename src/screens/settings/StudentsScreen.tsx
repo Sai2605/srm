@@ -29,7 +29,7 @@ export default function StudentsScreen() {
               <Avatar name={s.name} bg={tintFor(s.id)} />
               <View style={{ flex: 1, gap: 2 }}>
                 <AppText variant="title">{s.name}</AppText>
-                <AppText variant="caption" color={colors.textMuted}>Grade {s.grade} · {s.section} · {s.schoolName}</AppText>
+                <AppText variant="caption" color={colors.textMuted}>Grade {s.class} · {s.schoolName}</AppText>
               </View>
             </View>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
@@ -39,12 +39,12 @@ export default function StudentsScreen() {
                   <AppText variant="caption" style={{ fontFamily: fonts.semibold }}>{s.vehicleLabel}</AppText>
                 </View>
               )}
-              {s.pickupTime && (
+              {s.morningPickupTime && (
                 <View style={styles.tag}>
-                  <AppText variant="caption" style={{ fontFamily: fonts.semibold }}>{formatClock(s.pickupTime)} · {formatClock(s.dropTime)}</AppText>
+                  <AppText variant="caption" style={{ fontFamily: fonts.semibold }}>{formatClock(s.morningPickupTime)} · {formatClock(s.eveningPickupTime)}</AppText>
                 </View>
               )}
-              <Chip label={s.status === 'active' ? 'Active' : s.status === 'pending_approval' ? 'Pending approval' : 'Inactive'} tone={s.status === 'active' ? 'success' : 'warning'} />
+              <Chip label={s.isPrimary === true ? 'Primary' : 'Inactive'} tone={s.isPrimary === true ? 'success' : 'warning'} />
             </View>
           </Card>
         ))}

@@ -204,7 +204,7 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "appmodules::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-appmodules-Debug-e1a73893c17c565ef6c2.json",
+					"jsonFile" : "target-appmodules-Debug-b3dac618ad2793c1ced1.json",
 					"name" : "appmodules",
 					"projectIndex" : 0
 				},
@@ -253,21 +253,21 @@
 				{
 					"directoryIndex" : 8,
 					"id" : "react_codegen_rnscreens::@25bcbd507e98d3a854ad",
-					"jsonFile" : "target-react_codegen_rnscreens-Debug-e602efe5d4e8a77a72de.json",
+					"jsonFile" : "target-react_codegen_rnscreens-Debug-7a2bca4d8ee230909c4f.json",
 					"name" : "react_codegen_rnscreens",
 					"projectIndex" : 0
 				},
 				{
 					"directoryIndex" : 9,
 					"id" : "react_codegen_rnsvg::@4f40eb209d0c0b4a3b65",
-					"jsonFile" : "target-react_codegen_rnsvg-Debug-5b6f541fa739941c2a49.json",
+					"jsonFile" : "target-react_codegen_rnsvg-Debug-c88797a8f4ed174eae9c.json",
 					"name" : "react_codegen_rnsvg",
 					"projectIndex" : 0
 				},
 				{
 					"directoryIndex" : 7,
 					"id" : "react_codegen_safeareacontext::@7984cd80db47aa7b952a",
-					"jsonFile" : "target-react_codegen_safeareacontext-Debug-bb04074134859fb3deb7.json",
+					"jsonFile" : "target-react_codegen_safeareacontext-Debug-54c64d14975dc3589bd8.json",
 					"name" : "react_codegen_safeareacontext",
 					"projectIndex" : 0
 				}
@@ -277,7 +277,7 @@
 	"kind" : "codemodel",
 	"paths" : 
 	{
-		"build" : "D:/Github/srm/android/app/.cxx/Debug/4j414r1z/arm64-v8a",
+		"build" : "D:/Github/srm/android/app/.cxx/Debug/4j414r1z/x86",
 		"source" : "D:/Github/srm/node_modules/react-native/ReactAndroid/cmake-utils/default-app-setup"
 	},
 	"version" : 

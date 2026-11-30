@@ -14,9 +14,13 @@ export default function ChatListScreen() {
   const { data = [], isLoading, isError, error, refetch, isRefetching } = useThreads();
   console.log('messages', data)
   // Safely handle API response
-  const threads = Array.isArray(data) ? data : [];
+  const threads = Array.isArray(data)
+    ? data
+    : Array.isArray(data.result)
+      ? data.result
+      : [];
 
-  console.log('Threads API response:', data);
+  console.log('Threads API response:', threads);
   const general = threads.filter((t) => t.kind === 'general');
   const trips = threads.filter((t) => t.kind === 'trip');
   const announcements = threads.filter((t) => t.kind === 'announcement');
@@ -29,9 +33,9 @@ export default function ChatListScreen() {
 
       {isLoading ? (
         <LoadingState />
-      ) : isError ? (
+      ) : isError ? ( 
         <ErrorState message={errorMessage(error)} onRetry={refetch} />
-      ) : !data.length ? (
+      ) : !threads.length ? (
         <EmptyState icon='MessageCircleMore' title="No conversations yet" />
       ) : (
         <>

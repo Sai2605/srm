@@ -165,12 +165,12 @@ export async function request<T>(
     ? (await tokenStorage.get())?.accessToken
     : undefined;
 
-  console.log('========== API REQUEST ==========');
-  console.log('URL:', buildUrl(path, opts.query));
-  console.log('METHOD:', method);
-  console.log('AUTH REQUIRED:', needsAuth);
-  console.log('TOKEN PRESENT:', !!token);
-  console.log('TOKEN FORMAT VALID:', token?.split('.').length === 3);
+  // console.log('========== API REQUEST ==========');
+  // console.log('URL:', buildUrl(path, opts.query));
+  // console.log('METHOD:', method);
+  // console.log('AUTH REQUIRED:', needsAuth);
+  // console.log('TOKEN PRESENT:', !!token);
+  // console.log('TOKEN FORMAT VALID:', token?.split('.').length === 3);
 
   const res = await rawFetch(method, path, opts, token);
 
