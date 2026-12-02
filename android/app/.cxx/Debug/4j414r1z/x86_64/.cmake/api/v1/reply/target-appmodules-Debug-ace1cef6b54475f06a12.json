@@ -350,11 +350,7 @@
 		},
 		{
 			"backtrace" : 4,
-			"id" : "react_codegen_RNPermissionsSpec::@7ad697819b753921c957"
-		},
-		{
-			"backtrace" : 4,
-			"id" : "react_codegen_safeareacontext::@7984cd80db47aa7b952a"
+			"id" : "react_codegen_RNFBMessagingTurboModules::@23361e4831c0e3136ef6"
 		},
 		{
 			"backtrace" : 4,
@@ -362,7 +358,11 @@
 		},
 		{
 			"backtrace" : 4,
-			"id" : "react_codegen_RNFBMessagingTurboModules::@23361e4831c0e3136ef6"
+			"id" : "react_codegen_RNPermissionsSpec::@7ad697819b753921c957"
+		},
+		{
+			"backtrace" : 4,
+			"id" : "react_codegen_safeareacontext::@7984cd80db47aa7b952a"
 		},
 		{
 			"backtrace" : 4,

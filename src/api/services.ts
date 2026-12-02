@@ -13,7 +13,9 @@ import type {
   ChatThread,
   ConversationsResponse,
   Guardian,
+  historyResponse,
   Invoice,
+  InvoiceResponse,
   LiveTrip,
   NotificationPrefs,
   Parent,
@@ -127,8 +129,9 @@ export const chatService = {
 
 export const paymentService = {
   pendingInvoices: (studentId: string) =>
-    api.get<Invoice[]>(e.students.invoices(studentId), { query: { status: 'pending' } }),
-  history: (studentId: string) => api.get<Payment[]>(e.students.payments(studentId)),
-  createOrder: (body: CreatePaymentOrderRequest) => api.post<PaymentOrder>(e.payments.createOrder, body),
+    api.get<InvoiceResponse>(e.students.invoices(studentId), { query: { tab: 'pending' } }),
+  history: (studentId: string) =>
+    api.get<historyResponse>(e.students.payments(studentId), { query: { tab: 'history' } }),
+  createOrder: (body: CreatePaymentOrderRequest, studentId: string) => api.post<PaymentOrder>(e.payments.createOrder(studentId), body),
   orderStatus: (orderId: string) => api.get<{ status: PaymentOrderStatus }>(e.payments.orderStatus(orderId)),
 };

@@ -59,8 +59,9 @@ export interface SendMessageRequest {
 }
 
 export interface CreatePaymentOrderRequest {
-  studentId: ID;
-  invoiceIds: ID[];
+  gatewayPaymentId: string;
+  method: string,
+  months: string;
 }
 
 export interface UpdatePickupLocationsRequest {

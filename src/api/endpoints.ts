@@ -21,8 +21,8 @@ export const endpoints = {
     trips: (studentId: string) => `/students/${studentId}/trips`,
     absences: () => `/student/mark-absent`,
     pickupLocations: (studentId: string) => `/students/${studentId}/pickup-locations`,
-    invoices: (studentId: string) => `/students/${studentId}/invoices`,
-    payments: (studentId: string) => `/students/${studentId}/payments`,
+    invoices: (studentId: string) => `/payment/details/${studentId}`,
+    payments: (studentId: string) => `/payment/details/${studentId}`,
   },
   trips: {
     live: (tripId: string) => `/trips/${tripId}/live`,
@@ -39,7 +39,7 @@ export const endpoints = {
     fcmToken: '/chat/device-token'
   },
   payments: {
-    createOrder: '/payments/orders',
+    createOrder:(studentId:string)=> `/payment/pay/${studentId}`,
     orderStatus: (orderId: string) => `/payments/orders/${orderId}`,
   },
 } as const;

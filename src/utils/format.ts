@@ -45,14 +45,29 @@ export function formatDayShort(day: string) {
 }
 
 /** 'YYYY-MM-DD' or ISO datetime → '8 Sep' */
-export function formatDayMonth(isoOrDay: string): string {
+export function formatDayMonth(isoOrDay?: string | null): string {
+  if (!isoOrDay) {
+    return '—';
+  }
   const d = fromISODate(isoOrDay.slice(0, 10));
+  if (Number.isNaN(d.getTime())) {
+    return '—';
+  }
   return `${d.getDate()} ${MONTHS[d.getMonth()]}`;
 }
 
 /** '2026-10' → 'October 2026' */
-export function formatMonth(ym: string): string {
+export function formatMonth(ym?: string | null): string {
+  if (!ym) {
+    return '—';
+  }
+
   const [y, m] = ym.split('-').map(Number);
+
+  if (!y || m < 1 || m > 12) {
+    return '—';
+  }
+
   return `${MONTHS_LONG[m - 1]} ${y}`;
 }
 

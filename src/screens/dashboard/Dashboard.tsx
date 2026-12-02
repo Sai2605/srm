@@ -61,6 +61,8 @@ export default function Dashboard() {
   const realTrips = useTrips(activeStudent?.id, today);
   const realInvoices = usePendingInvoices(activeStudent?.id);
 
+  console.log('real invoices', realInvoices)
+
   // const activeStudent = USE_MOCK_DATA
   //   ? mockStudents
   //   : realStudent;
@@ -97,7 +99,10 @@ export default function Dashboard() {
     : loadingStudents;
 
   const activeTrip = trips.data?.find((t: any) => t.status === 'in_progress') ?? null;
-  const overdue = invoices.data?.find((i: any) => i.status === 'overdue');
+  const invoiceList = Array.isArray(invoices.data) ? invoices.data : invoices.data?.result;
+  const overdue = invoiceList?.find((i: any) => i.status === 'Paid');
+
+  console.log('over due', overdue, invoiceList)
 
   const refresh = () => {
     trips.refetch();
@@ -111,7 +116,7 @@ export default function Dashboard() {
       <View style={styles.header}>
         <View style={{ flex: 1, gap: 2 }}>
           <AppText variant="small" color={colors.textMuted}>{formatDayLong(today)}</AppText>
-          <AppText variant="h2" accessibilityRole="header">
+          <AppText variant='h1' accessibilityRole="header">
             {greeting()}{profile.data ? `, ${firstName(profile?.data && 'sai')}` : ''}
           </AppText>
         </View>
@@ -161,7 +166,7 @@ export default function Dashboard() {
               style={styles.overdue}>
               <Icon name="CircleAlert" size={18} color={colors.warning} />
               <AppText variant="small" color={colors.warning} style={{ flex: 1, fontFamily: fonts.semibold }}>
-                {formatMonth(overdue.month).split(' ')[0]} fee {formatCurrency(overdue.amount)} is overdue
+                {formatMonth(overdue.status).split(' ')[0]} fee {formatCurrency(overdue.amount)} is overdue
               </AppText>
               <AppText variant="small" color={colors.warning} style={{ fontFamily: fonts.extraBold }}>Pay now</AppText>
             </Pressable>

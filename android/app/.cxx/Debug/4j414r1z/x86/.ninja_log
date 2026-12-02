@@ -1,15 +1,15 @@
 # ninja log v5
 11560	20170	8173040870580142	rnscreens_autolinked_build/CMakeFiles/react_codegen_rnscreens.dir/D_/Github/srm/node_modules/react-native-screens/common/cpp/react/renderer/components/rnscreens/RNSStackHeaderItemState.cpp.o	24bd28b9b0c22d76
-1	21	0	D:/Github/srm/android/app/.cxx/Debug/4j414r1z/x86/CMakeFiles/cmake.verify_globs	e4cdb22b6760b1dc
+2	28	0	D:/Github/srm/android/app/.cxx/Debug/4j414r1z/x86/CMakeFiles/cmake.verify_globs	e4cdb22b6760b1dc
 21722	30510	8173040972910130	rnscreens_autolinked_build/CMakeFiles/react_codegen_rnscreens.dir/D_/Github/srm/node_modules/react-native-screens/common/cpp/react/renderer/components/rnscreens/RNSStackHeaderSubviewState.cpp.o	8bf6b86708997c8a
 444	4334	8173040712274224	MapLibreReactNativeSpec_autolinked_build/CMakeFiles/react_codegen_MapLibreReactNativeSpec.dir/react/renderer/components/MapLibreReactNativeSpec/States.cpp.o	2cb287795e62aa35
 257	12986	8173040798120742	MapLibreReactNativeSpec_autolinked_build/CMakeFiles/react_codegen_MapLibreReactNativeSpec.dir/react/renderer/components/MapLibreReactNativeSpec/Props.cpp.o	7d5d1c34187d30d8
-101	3441	8175482271917075	CMakeFiles/appmodules.dir/OnLoad.cpp.o	5797a00ceee8f05a
+22	3805	8178082089945504	CMakeFiles/appmodules.dir/OnLoad.cpp.o	5797a00ceee8f05a
 1165	5612	8173040724714238	AsyncStorageSpec_autolinked_build/CMakeFiles/react_codegen_AsyncStorageSpec.dir/react/renderer/components/AsyncStorageSpec/States.cpp.o	70e3c53899aa7033
 10332	19937	8173040868270124	rnscreens_autolinked_build/CMakeFiles/react_codegen_rnscreens.dir/D_/Github/srm/node_modules/react-native-screens/common/cpp/react/renderer/components/rnscreens/RNSFullWindowOverlayShadowNode.cpp.o	7a7fc55544d31b53
 171	7059	8173040739235535	MapLibreReactNativeSpec_autolinked_build/CMakeFiles/react_codegen_MapLibreReactNativeSpec.dir/MapLibreReactNativeSpec-generated.cpp.o	7e73de65eb126e2d
 838	6063	8173040729594922	AsyncStorageSpec_autolinked_build/CMakeFiles/react_codegen_AsyncStorageSpec.dir/react/renderer/components/AsyncStorageSpec/EventEmitters.cpp.o	3359dbf7f3e17c8a
-192	963	8175482245458131	D:/Github/srm/android/app/build/intermediates/cxx/Debug/4j414r1z/obj/x86/libreact_codegen_rnscreens.so	2e36811be7a7ca86
+200	832	8178082059624293	D:/Github/srm/android/app/build/intermediates/cxx/Debug/4j414r1z/obj/x86/libreact_codegen_rnscreens.so	2e36811be7a7ca86
 1664	6206	8173040730984937	RNKeychainSpec_autolinked_build/CMakeFiles/react_codegen_RNKeychainSpec.dir/react/renderer/components/RNKeychainSpec/States.cpp.o	bcf49d5e6ed77358
 942	8336	8173040752255532	AsyncStorageSpec_autolinked_build/CMakeFiles/react_codegen_AsyncStorageSpec.dir/react/renderer/components/AsyncStorageSpec/Props.cpp.o	2cb8e01fbd1c86bf
 635	6525	8173040731824925	AsyncStorageSpec_autolinked_build/CMakeFiles/react_codegen_AsyncStorageSpec.dir/AsyncStorageSpec-generated.cpp.o	c351d663ffb3f8ce
@@ -49,7 +49,7 @@
 364	4537	8174730680671654	RNPermissionsSpec_autolinked_build/CMakeFiles/react_codegen_RNPermissionsSpec.dir/react/renderer/components/RNPermissionsSpec/Props.cpp.o	8fdb00f7beeb2ec1
 10600	18443	8173040853280253	rnscreens_autolinked_build/CMakeFiles/react_codegen_rnscreens.dir/D_/Github/srm/node_modules/react-native-screens/common/cpp/react/renderer/components/rnscreens/RNSStackHeaderConfigState.cpp.o	95846e2c8190cd73
 9191	18951	8173040858370113	rnscreens_autolinked_build/CMakeFiles/react_codegen_rnscreens.dir/D_/Github/srm/node_modules/react-native-screens/common/cpp/react/renderer/components/rnscreens/RNSFormSheetHostShadowNode.cpp.o	9b88d213c2ed3c1e
-186	615	8175482243348132	D:/Github/srm/android/app/build/intermediates/cxx/Debug/4j414r1z/obj/x86/libreact_codegen_safeareacontext.so	68e99beb05487ba3
+194	634	8178082058055563	D:/Github/srm/android/app/build/intermediates/cxx/Debug/4j414r1z/obj/x86/libreact_codegen_safeareacontext.so	68e99beb05487ba3
 19491	30019	8173040968970129	rnscreens_autolinked_build/CMakeFiles/react_codegen_rnscreens.dir/2e0352a92942b644f84c16497968777d/android/build/generated/source/codegen/jni/react/renderer/components/rnscreens/ShadowNodes.cpp.o	95d44f49e7304b93
 9368	19490	8173040862770146	rnscreens_autolinked_build/CMakeFiles/react_codegen_rnscreens.dir/D_/Github/srm/node_modules/react-native-screens/common/cpp/react/renderer/components/rnscreens/RNSModalScreenShadowNode.cpp.o	4533d3a67296a613
 10195	19711	8173040864960145	rnscreens_autolinked_build/CMakeFiles/react_codegen_rnscreens.dir/D_/Github/srm/node_modules/react-native-screens/common/cpp/react/renderer/components/rnscreens/RNSSafeAreaViewState.cpp.o	a3a88049ff11699d
@@ -71,10 +71,10 @@
 30935	38666	8173041055637917	rnsvg_autolinked_build/CMakeFiles/react_codegen_rnsvg.dir/D_/Github/srm/node_modules/react-native-svg/android/build/generated/source/codegen/jni/react/renderer/components/rnsvg/ShadowNodes.cpp.o	7e9c1b486ecff874
 30353	39497	8173041063926298	rnsvg_autolinked_build/CMakeFiles/react_codegen_rnsvg.dir/rnsvg.cpp.o	568d2cf11dfc5bd7
 31360	41840	8173041086946263	rnsvg_autolinked_build/CMakeFiles/react_codegen_rnsvg.dir/D_/Github/srm/node_modules/react-native-svg/android/build/generated/source/codegen/jni/react/renderer/components/rnsvg/Props.cpp.o	f4def81c60553119
-200	767	8175482243878131	D:/Github/srm/android/app/build/intermediates/cxx/Debug/4j414r1z/obj/x86/libreact_codegen_rnsvg.so	664e8ddd53773a50
-18	15506	8175482391112579	CMakeFiles/appmodules.dir/D_/Github/srm/android/app/build/generated/autolinking/src/main/jni/autolinking.cpp.o	73da628a438ae468
-15506	15992	8175482396866706	D:/Github/srm/android/app/build/intermediates/cxx/Debug/4j414r1z/obj/x86/libappmodules.so	1120661706f53b52
-34	741	8177192529200618	build.ninja	a0b20d17d35dd0b6
+206	771	8178082058771433	D:/Github/srm/android/app/build/intermediates/cxx/Debug/4j414r1z/obj/x86/libreact_codegen_rnsvg.so	664e8ddd53773a50
+106	16998	8178082220305524	CMakeFiles/appmodules.dir/D_/Github/srm/android/app/build/generated/autolinking/src/main/jni/autolinking.cpp.o	73da628a438ae468
+16998	17452	8178082225942394	D:/Github/srm/android/app/build/intermediates/cxx/Debug/4j414r1z/obj/x86/libappmodules.so	1120661706f53b52
+45	936	8178952125402535	build.ninja	a0b20d17d35dd0b6
 193	3349	8174677255615320	RNFBMessagingTurboModules_autolinked_build/CMakeFiles/react_codegen_RNFBMessagingTurboModules.dir/RNFBMessagingTurboModules-generated.cpp.o	b32315b3aed6c63a
 282	3504	8174677257184597	RNFBAppTurboModules_autolinked_build/CMakeFiles/react_codegen_RNFBAppTurboModules.dir/RNFBAppTurboModules-generated.cpp.o	b52d87d78278d523
 103	3039	8174730665685767	RNPermissionsSpec_autolinked_build/CMakeFiles/react_codegen_RNPermissionsSpec.dir/react/renderer/components/RNPermissionsSpec/EventEmitters.cpp.o	b1dd4bc4a61918c0
@@ -82,5 +82,6 @@
 188	3824	8174730673510478	RNPermissionsSpec_autolinked_build/CMakeFiles/react_codegen_RNPermissionsSpec.dir/RNPermissionsSpec-generated.cpp.o	c8cfe17f456ab41a
 275	5222	8174730687505477	RNPermissionsSpec_autolinked_build/CMakeFiles/react_codegen_RNPermissionsSpec.dir/react/renderer/components/RNPermissionsSpec/ComponentDescriptors.cpp.o	63d81208dc0ab3f7
 456	5333	8174730688625851	RNPermissionsSpec_autolinked_build/CMakeFiles/react_codegen_RNPermissionsSpec.dir/react/renderer/components/RNPermissionsSpec/ShadowNodes.cpp.o	74b630d22e2dcd7
-1	35	0	D:/Github/srm/android/app/.cxx/Debug/4j414r1z/x86/CMakeFiles/cmake.verify_globs	e4cdb22b6760b1dc
-1	40	0	D:/Github/srm/android/app/.cxx/Debug/4j414r1z/x86/CMakeFiles/cmake.verify_globs	e4cdb22b6760b1dc
+1	36	0	D:/Github/srm/android/app/.cxx/Debug/4j414r1z/x86/CMakeFiles/cmake.verify_globs	e4cdb22b6760b1dc
+1	30	0	D:/Github/srm/android/app/.cxx/Debug/4j414r1z/x86/CMakeFiles/cmake.verify_globs	e4cdb22b6760b1dc
+1	31	0	D:/Github/srm/android/app/.cxx/Debug/4j414r1z/x86/CMakeFiles/cmake.verify_globs	e4cdb22b6760b1dc

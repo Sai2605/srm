@@ -7,7 +7,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { chatService, paymentService, profileService, studentService, tripService } from './../api/services';
 import { toLocalISO } from './../utils/date';
 import type { AbsenceRequest, ChatMessage, NotificationPrefs, Trip } from './../types/models';
-import type { AddGuardianRequest, UpdatePickupLocationsRequest, UpdateProfileRequest } from './../types/api';
+import type { AddGuardianRequest, CreatePaymentOrderRequest, UpdatePickupLocationsRequest, UpdateProfileRequest } from './../types/api';
 
 export const qk = {
   me: ['me'] as const,
@@ -172,8 +172,10 @@ export const usePendingInvoices = (sid?: string) =>
 export const usePaymentHistory = (sid?: string) =>
   useQuery({ queryKey: qk.payments(sid ?? ''), queryFn: () => paymentService.history(sid!), enabled: !!sid });
 
-export function useCreatePaymentOrder() {
-  return useMutation({ mutationFn: paymentService.createOrder });
+export function useCreatePaymentOrder(studentId: string) {
+  return useMutation({
+    mutationFn: (body: CreatePaymentOrderRequest) => paymentService.createOrder(body, studentId),
+  });
 }
 
 export function useRefreshPayments(sid?: string) {

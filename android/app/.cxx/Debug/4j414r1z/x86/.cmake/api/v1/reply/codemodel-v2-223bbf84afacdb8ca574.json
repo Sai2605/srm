@@ -204,70 +204,70 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "appmodules::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-appmodules-Debug-0e914ce3c672d1662987.json",
+					"jsonFile" : "target-appmodules-Debug-1672c3ec6c7c81f8895c.json",
 					"name" : "appmodules",
 					"projectIndex" : 0
 				},
 				{
 					"directoryIndex" : 2,
 					"id" : "react_codegen_AsyncStorageSpec::@15af80695a6281ecf900",
-					"jsonFile" : "target-react_codegen_AsyncStorageSpec-Debug-3d9effa8f3decc7c7772.json",
+					"jsonFile" : "target-react_codegen_AsyncStorageSpec-Debug-f16fdb05b7175f61dc37.json",
 					"name" : "react_codegen_AsyncStorageSpec",
 					"projectIndex" : 0
 				},
 				{
 					"directoryIndex" : 1,
 					"id" : "react_codegen_MapLibreReactNativeSpec::@de945e5eaa7dccd95d23",
-					"jsonFile" : "target-react_codegen_MapLibreReactNativeSpec-Debug-68556e0da19ea81185d3.json",
+					"jsonFile" : "target-react_codegen_MapLibreReactNativeSpec-Debug-7471ff93cedb376d0780.json",
 					"name" : "react_codegen_MapLibreReactNativeSpec",
 					"projectIndex" : 0
 				},
 				{
 					"directoryIndex" : 3,
 					"id" : "react_codegen_RNFBAppTurboModules::@a0d44c1163aba7af3ea1",
-					"jsonFile" : "target-react_codegen_RNFBAppTurboModules-Debug-2794e35ca421709a1f6f.json",
+					"jsonFile" : "target-react_codegen_RNFBAppTurboModules-Debug-0aabee8310a16190a1e6.json",
 					"name" : "react_codegen_RNFBAppTurboModules",
 					"projectIndex" : 0
 				},
 				{
 					"directoryIndex" : 4,
 					"id" : "react_codegen_RNFBMessagingTurboModules::@23361e4831c0e3136ef6",
-					"jsonFile" : "target-react_codegen_RNFBMessagingTurboModules-Debug-d9a6ea061869b6e8b4c0.json",
+					"jsonFile" : "target-react_codegen_RNFBMessagingTurboModules-Debug-e611d3544ad476b7ddd5.json",
 					"name" : "react_codegen_RNFBMessagingTurboModules",
 					"projectIndex" : 0
 				},
 				{
 					"directoryIndex" : 5,
 					"id" : "react_codegen_RNKeychainSpec::@f9a2cb36ebca2de4baf9",
-					"jsonFile" : "target-react_codegen_RNKeychainSpec-Debug-04182905caa3048048f5.json",
+					"jsonFile" : "target-react_codegen_RNKeychainSpec-Debug-5401a0d76f919c25c55b.json",
 					"name" : "react_codegen_RNKeychainSpec",
 					"projectIndex" : 0
 				},
 				{
 					"directoryIndex" : 6,
 					"id" : "react_codegen_RNPermissionsSpec::@7ad697819b753921c957",
-					"jsonFile" : "target-react_codegen_RNPermissionsSpec-Debug-c5b2a814428b19b4239b.json",
+					"jsonFile" : "target-react_codegen_RNPermissionsSpec-Debug-ed4b297f640b319652da.json",
 					"name" : "react_codegen_RNPermissionsSpec",
 					"projectIndex" : 0
 				},
 				{
 					"directoryIndex" : 8,
 					"id" : "react_codegen_rnscreens::@25bcbd507e98d3a854ad",
-					"jsonFile" : "target-react_codegen_rnscreens-Debug-3df34eaed87182ead281.json",
+					"jsonFile" : "target-react_codegen_rnscreens-Debug-7a2bca4d8ee230909c4f.json",
 					"name" : "react_codegen_rnscreens",
 					"projectIndex" : 0
 				},
 				{
 					"directoryIndex" : 9,
 					"id" : "react_codegen_rnsvg::@4f40eb209d0c0b4a3b65",
-					"jsonFile" : "target-react_codegen_rnsvg-Debug-f53ba982a7bf1fd5f596.json",
+					"jsonFile" : "target-react_codegen_rnsvg-Debug-c88797a8f4ed174eae9c.json",
 					"name" : "react_codegen_rnsvg",
 					"projectIndex" : 0
 				},
 				{
 					"directoryIndex" : 7,
 					"id" : "react_codegen_safeareacontext::@7984cd80db47aa7b952a",
-					"jsonFile" : "target-react_codegen_safeareacontext-Debug-237bad85293322fe5fce.json",
+					"jsonFile" : "target-react_codegen_safeareacontext-Debug-54c64d14975dc3589bd8.json",
 					"name" : "react_codegen_safeareacontext",
 					"projectIndex" : 0
 				}
@@ -277,7 +277,7 @@
 	"kind" : "codemodel",
 	"paths" : 
 	{
-		"build" : "D:/Github/srm/android/app/.cxx/Debug/4j414r1z/armeabi-v7a",
+		"build" : "D:/Github/srm/android/app/.cxx/Debug/4j414r1z/x86",
 		"source" : "D:/Github/srm/node_modules/react-native/ReactAndroid/cmake-utils/default-app-setup"
 	},
 	"version" : 

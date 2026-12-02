@@ -201,28 +201,38 @@ export interface ChatMessage {
 
 /* ---------- Payments ---------- */
 
-export type InvoiceStatus = 'overdue' | 'due' | 'upcoming' | 'paid';
+export type InvoiceStatus = 'Overdue' | 'Due' | 'Upcoming' | 'Paid';
 
 export interface Invoice {
-  id: ID;
-  studentId: ID;
-  month: string; // "2026-10"
-  amount: number; // in rupees
-  currency: 'INR';
-  dueDate: ISODate;
-  status: InvoiceStatus;
+  month_label: string;
+  amount: number;
+  paid_amount: number;
+  balance: number;
+  due_date: ISODate;
+  status: 'pending';
+  tag: InvoiceStatus;
+}
+
+export interface InvoiceResponse {
+  status: string;
+  result: Invoice[];
 }
 
 export interface Payment {
-  id: ID;
-  studentId: ID;
-  invoiceIds: ID[];
-  month: string; // first month covered, "2026-09"
   amount: number;
-  currency: 'INR';
-  method: string; // "UPI", "Debit card"
-  paidAt: ISODateTime;
-  receiptUrl: string | null;
+  balance: number;
+  due_date: string;
+  id: ID;
+  month_label: string;
+  paid_amount: string;
+  paid_at: string;
+  status: string;
+  tag: string;
+}
+
+export interface historyResponse {
+  status: string;
+  result: Payment[];
 }
 
 export interface PaymentOrder {

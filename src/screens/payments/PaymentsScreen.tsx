@@ -15,10 +15,10 @@ import type { Invoice, InvoiceStatus } from './../../types/models';
 type Tab = 'pending' | 'history';
 
 const statusChip: Record<InvoiceStatus, { label: string; tone: Tone }> = {
-  overdue: { label: 'Overdue', tone: 'danger' },
-  due: { label: 'Due', tone: 'warning' },
-  upcoming: { label: 'Upcoming', tone: 'neutral' },
-  paid: { label: 'Paid', tone: 'success' },
+  Overdue: { label: 'Overdue', tone: 'danger' },
+  Due: { label: 'Due', tone: 'warning' },
+  Upcoming: { label: 'Upcoming', tone: 'neutral' },
+  Paid: { label: 'Paid', tone: 'success' },
 };
 
 export default function PaymentsScreen() {
@@ -27,34 +27,45 @@ export default function PaymentsScreen() {
   const [tab, setTab] = useState<Tab>('pending');
   const pending = usePendingInvoices(sid);
   const history = usePaymentHistory(sid);
-  const createOrder = useCreatePaymentOrder();
+  const createOrder = useCreatePaymentOrder(sid ?? '');
   const refresh = useRefreshPayments(sid);
+  console.log(history)
 
   const [selected, setSelected] = useState<string[]>([]);
   // Pre-select everything that's pending when data arrives / student changes.
-  useEffect(() => setSelected(pending.data?.map((i) => i.id) ?? []), [pending.data]);
+  useEffect(() => setSelected(pending.data?.result?.map((i) => i.month_label) ?? []), [pending.data]);
 
-  const chosen = useMemo(() => pending.data?.filter((i) => selected.includes(i.id)) ?? [], [pending.data, selected]);
+  const chosen = useMemo(() => pending.data?.result?.filter((i) => selected.includes(i.month_label)) ?? [], [pending.data, selected]);
   const total = chosen.reduce((s, i) => s + i.amount, 0);
-  const overdueCount = pending.data?.filter((i) => i.status === 'overdue').length ?? 0;
-  const monthly = pending.data?.[0]?.amount;
+  const overdueCount = pending.data?.result?.filter((i) => i.tag === 'Overdue').length ?? 0;
+  const monthly = pending.data?.result?.[0]?.amount;
 
-//   const pay = () => {
-//     if (!sid || !chosen.length) return;
-//     createOrder.mutate(
-//       { studentId: sid, invoiceIds: chosen.map((i) => i.id) },
-//       {
-//         onSuccess: async (order) => {
-//           // Gateway redirects back to saferide://payment-result when done.
-//           const returnUrl = ExpoLinking.createURL('payment-result');
-//           await WebBrowser.openAuthSessionAsync(order.checkoutUrl, returnUrl);
-//           // Whatever happened in the browser, re-read the source of truth from the backend.
-//           refresh();
-//         },
-//         onError: (e) => Alert.alert('Payment failed to start', errorMessage(e)),
-//       },
-//     );
-//   };
+  const pay = () => {
+    if (!sid || !chosen.length) return;
+
+    const months = chosen.map((invoice) =>
+      invoice.due_date.slice(0, 7),
+    );
+
+    createOrder.mutate(
+      {
+        gatewayPaymentId: 'YOUR_REAL_GATEWAY_PAYMENT_ID',
+        method: 'gpay',
+        months: months[0],
+      },
+      {
+        onSuccess: async () => {
+          refresh();
+        },
+        onError: (e) => {
+          Alert.alert(
+            'Payment failed to start',
+            errorMessage(e),
+          );
+        },
+      },
+    );
+  };
 
   return (
     <Screen onRefresh={refresh} refreshing={pending.isRefetching || history.isRefetching}>
@@ -83,7 +94,7 @@ export default function PaymentsScreen() {
           size="md"
           disabled={!chosen.length}
           loading={createOrder.isPending}
-        //   onPress={pay}
+          onPress={pay}
         />
         <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 6 }}>
           <Icon name="Lock" size={13} color={colors.textOnDarkMuted} />
@@ -103,16 +114,16 @@ export default function PaymentsScreen() {
           <LoadingState />
         ) : pending.isError ? (
           <ErrorState message={errorMessage(pending.error)} onRetry={pending.refetch} />
-        ) : !pending.data?.length ? (
+        ) : !pending.data?.result?.length ? (
           <EmptyState icon='MessageCircleMore' title="All paid up" message="No pending fees right now." />
         ) : (
           <View style={{ gap: 10 }} accessibilityLabel="Select months to pay">
-            {pending.data.map((inv) => (
+            {pending.data.result.map((inv) => (
               <InvoiceRow
-                key={inv.id}
+                key={inv.month_label}
                 invoice={inv}
-                selected={selected.includes(inv.id)}
-                onToggle={() => setSelected((s) => (s.includes(inv.id) ? s.filter((x) => x !== inv.id) : [...s, inv.id]))}
+                selected={selected.includes(inv.month_label)}
+                onToggle={() => setSelected((s) => (s.includes(inv.month_label) ? s.filter((x) => x !== inv.month_label) : [...s, inv.month_label]))}
               />
             ))}
           </View>
@@ -121,23 +132,23 @@ export default function PaymentsScreen() {
         <LoadingState />
       ) : history.isError ? (
         <ErrorState message={errorMessage(history.error)} onRetry={history.refetch} />
-      ) : !history.data?.length ? (
+      ) : !history.data?.result.length ? (
         <EmptyState icon='info' title="No payments yet" />
       ) : (
         <Card padded={false}>
-          {history.data.map((p, i) => (
-            <View key={p.id} style={[styles.historyRow, i < history.data!.length - 1 && styles.divider]}>
+          {history.data.result.map((p, i) => (
+            <View key={p.id} style={[styles.historyRow, i < history.data!.result.length - 1 && styles.divider]}>
               <View style={styles.paidIcon}><Icon name="MessageCircleMore" size={18} color={colors.success} /></View>
               <View style={{ flex: 1, gap: 2 }}>
-                <AppText variant="bodyStrong">{formatMonth(p.month)}</AppText>
+                <AppText variant="bodyStrong">{p.month_label}</AppText>
                 <AppText variant="caption" color={colors.textMuted}>
-                  Paid {formatDayMonth(p.paidAt)} · {p.method}
+                  Paid {formatDayMonth(p.paid_at)}
                 </AppText>
               </View>
               <AppText variant="bodyStrong" style={{ fontFamily: fonts.extraBold }}>{formatCurrency(p.amount)}</AppText>
-              {p.receiptUrl && (
+              {/* {p.receiptUrl && (
                 <IconButton name='ChevronDown' label={`Download receipt for ${formatMonth(p.month)}`} size={40} onPress={() => Linking.openURL(p.receiptUrl!)} />
-              )}
+              )} */}
             </View>
           ))}
         </Card>
@@ -147,12 +158,12 @@ export default function PaymentsScreen() {
 }
 
 function InvoiceRow({ invoice, selected, onToggle }: { invoice: Invoice; selected: boolean; onToggle: () => void }) {
-  const chip = statusChip[invoice.status];
-  const dueText = `${invoice.status === 'overdue' ? 'Was due' : 'Due'} ${formatDayMonth(invoice.dueDate)}`;
+  const chip = statusChip[invoice.tag];
+  const dueText = `${invoice.tag === 'Overdue' ? 'Was due' : 'Due'} ${formatDayMonth(invoice.due_date)}`;
   return (
     <SelectRow selected={selected} onPress={onToggle}>
       <View style={{ flex: 1, gap: 2 }}>
-        <AppText variant="title">{formatMonth(invoice.month)}</AppText>
+        <AppText variant="title">{invoice.month_label}</AppText>
         <AppText variant="caption" color={colors.textMuted}>{dueText}</AppText>
       </View>
       <View style={{ alignItems: 'flex-end', gap: 4 }}>
